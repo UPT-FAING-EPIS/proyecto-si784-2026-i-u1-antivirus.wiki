@@ -1,111 +1,108 @@
-# 🗺️ Roadmap de SecureGuard Antivirus
+# 🗺️ Roadmap de RustGuard
 
-Esta página detalla el plan de versiones futuras. Para la gestión completa del proyecto, ver [FD02-Informe-Gestion.md](../../blob/main/FD02-Informe-Gestion.md).
+Este documento describe las versiones planificadas y el estado de desarrollo de RustGuard.
 
 ---
 
 ## Estado Actual
 
-| Versión | Estado | Fecha |
-|:--------|:------:|:-----:|
-| v1.0 — MVP | ✅ Lanzada | Mayo 2026 |
-| v1.1 — Calidad | 🔜 Planificada | Julio 2026 |
-| v2.0 — Plataforma | 📋 Conceptual | Enero 2027 |
+**Versión**: `v1.0.0`  
+**Estado**: ✅ Estable
 
 ---
 
-## v1.0 — Producto Mínimo Viable (MVP)
+## v1.0.0 — Release Inicial ✅
 
-**Lanzamiento:** 30 de mayo de 2026
+**Fecha de entrega**: Abril 2026
 
-Versión inicial con todas las funcionalidades esenciales de un antivirus de escritorio.
+### Funcionalidades incluidas
 
-### Incluido en v1.0
-
-- ✅ Motor de escaneo: hash SHA-256, entropía, strings sospechosos
-- ✅ Protección en tiempo real (file watcher con `notify`)
-- ✅ Gestión completa de cuarentena (mover/restaurar/eliminar)
-- ✅ Control del Firewall de Windows desde GUI
-- ✅ Limpieza de archivos temporales
-- ✅ Actualización de firmas desde repositorio remoto
-- ✅ Interfaz gráfica con CustomTkinter (modo oscuro)
-- ✅ Dashboard con indicador de estado y alertas en tiempo real
-- ✅ Vista FirewallView con indicadores por perfil de red
-- ✅ Vista SettingsView con métricas del sistema
-- ✅ Documentación académica completa (FD01-FD04)
-- ✅ Instalador empaquetado con PyInstaller
-
----
-
-## v1.1 — Mejoras de Calidad y CI/CD
-
-**Lanzamiento estimado:** 31 de julio de 2026
-
-Esta versión se enfoca en la calidad del código, automatización de pruebas y mejoras de experiencia de usuario.
-
-### Planificado para v1.1
-
-#### DevOps y Calidad
-- 🔜 Pipeline CI/CD con GitHub Actions
-  - Compilación automática del motor Rust
-  - Pruebas automatizadas con `pytest`
-  - Análisis estático con `clippy` (Rust) y `flake8` (Python)
-- 🔜 Cobertura de pruebas unitarias >= 80% en módulos críticos
-- 🔜 Pruebas de integración frontend-backend (protocolo JSON)
-- 🔜 Firma de commits con GPG
-
-#### Nuevas Funcionalidades
-- 🔜 Notificaciones de escritorio nativas (usando `plyer`)
-- 🔜 Historial de escaneos con fecha, ruta y resultados
-- 🔜 Actualizaciones automáticas programadas (cada 24 horas)
-- 🔜 Soporte multiidioma (Español/Inglés)
-- 🔜 Modo Anti-Ransomware mejorado (detección de cifrado masivo)
-
-#### Mejoras de Seguridad
-- 🔜 GitHub Security Advisories habilitados
-- 🔜 Dependabot para actualizaciones automáticas de dependencias
-- 🔜 SBOM (Software Bill of Materials) generado automáticamente
+| Feature | Estado | Descripción |
+|:--------|:------:|:------------|
+| Motor de escaneo Rust (PyO3) | ✅ | Biblioteca cdylib compilada con maturin |
+| Detección por SHA-256 | ✅ | Comparación exacta contra SQLite |
+| Detección por MD5 (fallback) | ✅ | Segunda capa de detección por firma |
+| Heurística: extensión doble | ✅ | Detecta `archivo.pdf.exe` |
+| Heurística: ejecutable oculto | ✅ | Detecta `.hidden.exe` |
+| Heurística: ejecutable grande en temp | ✅ | >50 MB en /tmp o \Temp\ |
+| Heurística: ejecutable vacío (dropper) | ✅ | 0 bytes + extensión ejecutable |
+| Heurística: ejecutable en AppData | ✅ | .exe/.scr en AppData/Roaming |
+| Escaneo rápido (Quick Scan) | ✅ | Rutas predefinidas por SO |
+| Escaneo completo (Full Scan) | ✅ | Recorrido recursivo completo |
+| Escaneo personalizado (Custom Scan) | ✅ | Directorio elegido por usuario |
+| Escaneo de archivo único | ✅ | Drag & drop / single file |
+| Cancelación de escaneo | ✅ | Token atómico thread-safe |
+| Barra de progreso en tiempo real | ✅ | Callback Python por cada archivo |
+| Cuarentena XOR | ✅ | Archivos .quar con ofuscación 0xAD |
+| Restauración desde cuarentena | ✅ | XOR inverso + registro JSON |
+| Eliminación permanente | ✅ | Borrado físico del archivo .quar |
+| Historial de sesiones (JSON) | ✅ | Persistencia en scan_history.json |
+| Importación de firmas (JSON→SQLite) | ✅ | Base de datos actualizable |
+| GUI CustomTkinter tema oscuro | ✅ | Interfaz desktop moderna |
+| Logging rotativo | ✅ | 5 MB × 3 archivos |
+| Empaquetado PyInstaller | ✅ | Ejecutable standalone |
 
 ---
 
-## v2.0 — Plataforma de Seguridad Completa
+## v1.1.0 — Mejoras de Detección 🔄
 
-**Lanzamiento estimado:** 31 de enero de 2027
+**Fecha estimada**: Q3 2026  
+**Estado**: Planificado
 
-Transformación de SecureGuard en una plataforma de seguridad robusta con infraestructura en nube.
+### Features planificados
 
-### Planificado para v2.0
-
-#### Infraestructura en Nube
-- 📋 Servidor de firmas en AWS/Azure con Terraform (ver FD01 seccion 4.2.7)
-- 📋 CDN global para distribución de actualizaciones
-- 📋 Base de datos PostgreSQL para historial y telemetría
-- 📋 API REST para integración con herramientas empresariales
-
-#### Motor de Detección Avanzado
-- 📋 Integración del motor YARA para detección de familias de malware
-- 📋 Análisis de comportamiento con machine learning (detección zero-day)
-- 📋 Escaneo de procesos activos en memoria RAM
-- 📋 Sandbox de archivos sospechosos (entorno virtualizado)
-
-#### Plataforma
-- 📋 Dashboard web para administradores (React + FastAPI)
-- 📋 Soporte nativo para Linux (`.deb` y `.rpm`)
-- 📋 VPN integrada básica para protección de red
-- 📋 GitHub Pages — Landing page del proyecto
-- 📋 Evaluación de conformidad ISO/IEC 27001
+| Feature | Prioridad | Descripción técnica |
+|:--------|:---------:|:--------------------|
+| Soporte reglas YARA | 🔴 Alta | Integrar crate `yara-rust` para reglas estándar de la industria |
+| Whitelist NSRL | 🔴 Alta | Reducir falsos positivos con hashes de software legítimo (NIST) |
+| Auto-actualización de firmas | 🟡 Media | Descarga automática desde fuente configurable (MalwareBazaar API) |
+| Notificaciones del sistema | 🟢 Baja | Alertas nativas: Windows toast / Linux notify-send / macOS NSAlert |
+| Exportación de resultados CSV | 🟢 Baja | Exportar tabla de amenazas a CSV |
 
 ---
 
-## Historial de Versiones
+## v2.0.0 — Arquitectura Distribuida 🔄
 
-| Versión | Fecha | Cambios principales |
-|:--------|:-----:|:---------------------|
-| v0.3.0 | Abril 2026 | Motor Rust con escaneo, cuarentena, daemon mode |
-| v1.0 | Mayo 2026 | GUI completa, todas las vistas, instalador |
-| v1.1 | Julio 2026 | CI/CD, pruebas automatizadas, notificaciones |
-| v2.0 | Enero 2027 | Infraestructura nube, ML, soporte Linux |
+**Fecha estimada**: Q1 2027  
+**Estado**: Diseño preliminar
+
+### Features planificados
+
+| Feature | Tecnología propuesta | Descripción |
+|:--------|:--------------------:|:------------|
+| Servidor de firmas en nube | FastAPI + AWS S3 + CloudFront | API REST para distribución de actualizaciones |
+| Telemetría opt-in | HTTPS + cifrado | Reporte anónimo de detecciones |
+| Modo daemon / servicio del SO | systemd / Windows Service | Proceso en segundo plano |
+| Escaneo en tiempo real | `watchdog` Python / inotify | Monitoreo continuo del sistema de archivos |
+| Infraestructura como Código | Terraform >= 1.5 (AWS) | Ver `informes/FD01-Informe-Factibilidad.md` |
 
 ---
 
-*Roadmap de SecureGuard Antivirus — Actualizado: Mayo 2026*
+## v2.1.0 — Seguridad Avanzada 🔄
+
+**Fecha estimada**: Q3 2027  
+**Estado**: Conceptual
+
+| Feature | Descripción |
+|:--------|:------------|
+| Cifrado AES-256 en cuarentena | Reemplazar XOR con cifrado criptográfico real (`aes` crate Rust) |
+| Sandbox básico | Entorno aislado para ejecutar archivos sospechosos |
+| Reporte PDF | Exportación de resultados de escaneo a PDF |
+| Soporte multi-idioma | ES / EN / PT |
+
+---
+
+## Cronograma Visual
+
+```
+2026 Q1-Q2  ████████████ v1.0.0 (Actual — Entregado)
+2026 Q3-Q4  ░░░░░░░░░░░░ v1.1.0 (YARA, Whitelist, Auto-update)
+2027 Q1-Q2  ░░░░░░░░░░░░ v2.0.0 (Cloud, Daemon, Real-time scan)
+2027 Q3-Q4  ░░░░░░░░░░░░ v2.1.0 (AES-256, Sandbox, PDF reports)
+```
+
+---
+
+## Issues relacionados
+
+Las historias de usuario para cada versión están documentadas en el informe **FD03** (`informes/FD03-Historias-de-Usuario.md`) y gestionadas mediante **GitHub Issues** en el repositorio.
